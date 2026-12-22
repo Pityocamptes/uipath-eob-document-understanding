@@ -56,6 +56,16 @@ I built the extraction three ways and scored each one against the same answer ke
 
 The one remaining Document Understanding error repeats 11 times: "upper **GI** endoscopy" is read as "upper **Gl**" (lowercase L) on the Acme layout, whose sans-serif font makes the two letters nearly identical. The Summit layout uses a serif font and reads correctly. Procedure codes are extracted with 100% accuracy, so the fix is to look the description up from the code instead of trusting OCR.
 
+## Setup and run
+
+1. Clone or download this repository and open the project folder in **UiPath Studio Desktop for Windows**.
+2. Allow Studio to restore the dependencies listed in `project.json`. The project uses C# expressions and opens with `Main.xaml` as the entry point.
+3. Run `Main.xaml` against the supplied synthetic PDFs in `Input/EOB/`. The baseline workflow writes claim-level and service-line results to `Output/`.
+4. Review `Output/EOB_Claim_Fields.csv` and `Output/EOB_Line_Item_Cells.csv`, then compare them with the expected values described in the benchmark artifacts.
+5. To practice the full Document Understanding path, open and run `FullDU_EOB_Practice.xaml` instead. That workflow requires the configured UiPath Document Understanding/IXP project, classifier, and an authenticated UiPath environment with access to those resources.
+
+All inputs are included in the repository and are fabricated for training and demonstration purposes. The full-DU practice workflow may require UiPath Cloud or Orchestrator configuration that is not needed for the local baseline run.
+
 ## How it works
 
 1. Documents are uploaded to an Orchestrator storage bucket.
