@@ -1,2 +1,6 @@
-# This repository intentionally contains the complete synthetic EOB demo project.
-# No project files are intentionally ignored.
+# UiPath local cache and build output (machine-specific, may contain account details)
+.local/
+
+# Editor and workflow backups
+*.bak
+*-backup
