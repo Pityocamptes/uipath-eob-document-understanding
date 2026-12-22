@@ -1,1 +1,66 @@
-# uipath-eob-document-understanding
+# EOB Extraction with UiPath Document Understanding
+
+Extracts claim headers and service lines from health insurance Explanation of Benefits (EOB) documents with UiPath Document Understanding, then scores the results against a hand-checked answer key.
+
+All sample documents are synthetic. Every patient, member ID, claim number, payer, and dollar amount is made up. No real PHI is used anywhere in this project.
+
+## Why EOBs
+
+EOBs are what revenue cycle teams use to post payments and work denials. They are hard to automate for three reasons:
+
+- Every payer uses a different layout and different labels for the same values ("Billed" vs. "Amount Charged," "Patient Owes" vs. "Your Share").
+- A single claim can run many pages.
+- Many arrive as scans: tilted, grainy, image-only PDFs.
+
+## Test set
+
+14 documents, 81 service lines:
+
+| Set | Files | Notes |
+|---|---|---|
+| Acme Health Plan | 6 | One wide table per claim. One claim has 48 lines across 2 pages. |
+| Summit Mutual | 6 | Claim box on the right, one block per service, different labels. |
+| Scans | 2 | One of each layout: tilted, grainy, low resolution, image only. |
+
+Edge cases include $0-paid lines (CO-97), deductibles (PR-1), coinsurance (PR-2), multiple reason codes on one line, and a page break inside a table.
+
+`answer_key.csv` and `answer_key_lines.csv` hold the correct value for every field and line.
+
+## Approach
+
+I built the extraction three ways and scored each one against the same answer key.
+
+1. **Pre-built model.** UiPath's out-of-the-box Remittance Advices model. It found claim numbers reliably, but its field set doesn't match an EOB. On the Summit layout it took "Total You May Owe" as the document total on 3 of 6 files.
+2. **OCR plus parsing rules.** UiPath OCR text, with my own rules to find each label and value. It scored much better but broke on layout quirks, like two label-and-value pairs sharing one line, and it made several errors on the scans.
+3. **Document Understanding with a custom EOB document type.** A taxonomy built for EOBs: claim header fields, four claim totals, and a service-line table. This is the final version.
+
+## Results
+
+| Measure | OCR plus rules | Document Understanding |
+|---|---|---|
+| Header fields (claim number, member ID, patient, provider, dates, 4 totals) | 126 of 140 (90.0%) | **140 of 140 (100%)** |
+| Service lines found | 81 of 81 | **81 of 81** |
+| Line-item fields | 5 errors on scans | **556 of 567 (98.1%)** |
+| Line dollar amounts (billed, allowed, paid, patient owes) | 1 blank on a scan | **324 of 324 (100%)** |
+| Scanned documents | Word order and missing amount errors | **No errors** |
+
+The one remaining Document Understanding error repeats 11 times: "upper **GI** endoscopy" is read as "upper **Gl**" (lowercase L) on the Acme layout, whose sans-serif font makes the two letters nearly identical. The Summit layout uses a serif font and reads correctly. Procedure codes are extracted with 100% accuracy, so the fix is to look the description up from the code instead of trusting OCR.
+
+## How it works
+
+1. Documents are uploaded to an Orchestrator storage bucket.
+2. A Studio Web workflow loops through the files and calls Extract Document Data with the published EOB project.
+3. Header fields and service lines are written to CSV.
+4. The results are compared field by field against the answer key.
+
+## Next steps
+
+- **Cross-foot validation.** Sum each line-item column and compare the sum to the claim total. Send any document that doesn't add up, or that has a blank amount, to Action Center for human review. On this test set, the OCR-plus-rules run's one blank amount would have been caught automatically.
+- **Description lookup.** Replace OCR descriptions with a lookup from the procedure code.
+- **Name formatting.** Convert all-caps patient names to title case.
+
+## Background
+
+I built this as a portfolio project. In production at a healthcare revenue cycle company, I rebuilt an EOB automation that cut processing time from 26 minutes to 2 to 3 minutes per transaction. This project applies Document Understanding to the same kind of document.
+
+**Joshua Ziegler**, UiPath Certified Professional Automation Developer Professional
