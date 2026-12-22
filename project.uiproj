@@ -1,0 +1,6 @@
+{
+  "Name": "DocumentUnderstanding",
+  "ProjectType": "Process",
+  "Description": "Document Understanding",
+  "MainFile": "Main.xaml"
+}

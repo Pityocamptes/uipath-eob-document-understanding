@@ -1,0 +1,160 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="FullDU_EOB_Practice" sap2010:ExpressionActivityEditor.ExpressionActivityEditor="C#" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:p="http://schemas.uipath.com/workflow/activities/intelligentocr" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uisad="clr-namespace:UiPath.IntelligentOCR.StudioWeb.Activities.DocumentClassification;assembly=UiPath.IntelligentOCR.StudioWeb.Activities" xmlns:uisad1="clr-namespace:UiPath.IntelligentOCR.StudioWeb.Activities.DataExtraction;assembly=UiPath.IntelligentOCR.StudioWeb.Activities" xmlns:upr="clr-namespace:UiPath.Platform.ResourceHandling;assembly=UiPath.Platform" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.IntelligentOCR.StudioWeb.Activities</x:String>
+      <x:String>UiPath.IntelligentOCR.StudioWeb.Activities.DataExtraction</x:String>
+      <x:String>UiPath.IntelligentOCR.StudioWeb.Activities.DocumentClassification</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.DocumentProcessing.Contracts</AssemblyReference>
+      <AssemblyReference>UiPath.IntelligentOCR.StudioWeb.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>Microsoft.CSharp</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Full DU EOB practice pipeline" sap:VirtualizedContainerService.HintSize="897.2,1480" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="Classify and extract each EOB PDF" sap:VirtualizedContainerService.HintSize="451.2,1456.8" sap2010:WorkflowViewState.IdRef="ForEach`1_1">
+      <ui:ForEach.Body>
+        <ActivityAction x:TypeArguments="x:String">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:String" Name="pdfPath" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Run full DU pipeline for one PDF" sap:VirtualizedContainerService.HintSize="449.6,1335.2" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="uisad:DocumentData" Name="classificationResults" />
+              <Variable x:TypeArguments="uisad1:IDocumentData(uisad1:DictionaryData)" Name="extractionResults" />
+              <Variable x:TypeArguments="x:String" Name="fieldLog" />
+              <Variable x:TypeArguments="x:String" Name="lineItemLog" />
+            </Sequence.Variables>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:LogMessage DisplayName="Log document entering DU" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info">
+              <ui:LogMessage.Message>
+                <InArgument x:TypeArguments="x:Object">
+                  <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">"Full DU practice: " + System.IO.Path.GetFileName(pdfPath)</CSharpValue>
+                </InArgument>
+              </ui:LogMessage.Message>
+            </ui:LogMessage>
+            <p:ClassifyDocument ApiKey="{x:Null}" ClassifierResult="{x:Null}" DocumentObjectModel="{x:Null}" DocumentPath="{x:Null}" DocumentText="{x:Null}" DocumentTypes="{x:Null}" PersistenceId="{x:Null}" PredictionId="{x:Null}" ProjectTag="{x:Null}" ProjectVersionNumber="{x:Null}" RuntimeAssetPath="{x:Null}" RuntimeTenantUrl="{x:Null}" ClassifierId="generative_classifier" ClassifierName="Generative Classifier" DisplayName="Classify EOB document" Endpoint="https://cloud.uipath.com/defaf5f1-cf70-4c32-99cc-9cdb9d0ce2e4/75507d5f-9ded-4c6c-bd04-eee3271454f8/du_/api/framework/projects/00000000-0000-0000-0000-000000000001/classifiers/generative_classifier/classification/start?api-version=2.0" sap:VirtualizedContainerService.HintSize="416,276.8" sap2010:WorkflowViewState.IdRef="ClassifyDocument_1" MinimumConfidence="50" ProjectId="00000000-0000-0000-0000-000000000001" ProjectName="Generative Predefined" TimeoutInSeconds="3600">
+              <p:ClassifyDocument.ClassificationResults>
+                <OutArgument x:TypeArguments="uisad:DocumentData">
+                  <CSharpReference x:TypeArguments="uisad:DocumentData" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">classificationResults</CSharpReference>
+                </OutArgument>
+              </p:ClassifyDocument.ClassificationResults>
+              <p:ClassifyDocument.FileInput>
+                <InArgument x:TypeArguments="upr:IResource">
+                  <CSharpValue x:TypeArguments="upr:IResource" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">LocalResource.FromPath(pdfPath)</CSharpValue>
+                </InArgument>
+              </p:ClassifyDocument.FileInput>
+              <p:ClassifyDocument.GptPromptWithVariables>
+                <InArgument x:TypeArguments="x:String" x:Key="eob">A healthcare Explanation of Benefits statement showing an insurance claim, member information, service dates, provider, service lines, billed amounts, allowed amounts, plan payments, patient responsibility, and adjustment codes.</InArgument>
+              </p:ClassifyDocument.GptPromptWithVariables>
+            </p:ClassifyDocument>
+            <ui:LogMessage DisplayName="Log classification result" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info">
+              <ui:LogMessage.Message>
+                <InArgument x:TypeArguments="x:Object">
+                  <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">"Classification result: " + (classificationResults.DocumentType == null ? "unknown" : classificationResults.DocumentType.Id) + " for " + System.IO.Path.GetFileName(pdfPath)</CSharpValue>
+                </InArgument>
+              </ui:LogMessage.Message>
+            </ui:LogMessage>
+            <p:ExtractDocumentDataWithDocumentData x:TypeArguments="uisad1:DictionaryData" DocumentBounds="{x:Null}" DocumentObjectModel="{x:Null}" DocumentPath="{x:Null}" DocumentText="{x:Null}" ExtractorDocumentType="{x:Null}" ExtractorResult="{x:Null}" PersistenceId="{x:Null}" PredictionId="{x:Null}" ProjectTag="{x:Null}" RuntimeAssetPath="{x:Null}" RuntimeTenantUrl="{x:Null}" ActivityMajorVersion="2" ApplyAutoValidation="False" DisplayName="Extract EOB fields and tables" DocType="gpt_ixp_9" ExtractorName="gpt_ixp_9" GenerateData="False" sap:VirtualizedContainerService.HintSize="416,415.2" sap2010:WorkflowViewState.IdRef="ExtractDocumentDataWithDocumentData`1_1" ModernDocumentTypeId="00000000-0000-0000-0000-000000000000" ModernDocumentTypeName="Default" ProjectId="5cfdbdc1-144b-80b7-96fa-6aa0fffd4ab8" ProjectName="DocumentUnderstanding" ProjectVersionName="9" ProjectVersionNumber="9" TimeoutInSeconds="3600">
+              <p:ExtractDocumentDataWithDocumentData.AutoValidationConfidenceThreshold>
+                <InArgument x:TypeArguments="s:Nullable(x:Int32)">
+                  <Literal x:TypeArguments="s:Nullable(x:Int32)" Value="0" />
+                </InArgument>
+              </p:ExtractDocumentDataWithDocumentData.AutoValidationConfidenceThreshold>
+              <p:ExtractDocumentDataWithDocumentData.ExtractionResults>
+                <OutArgument x:TypeArguments="uisad1:IDocumentData(uisad1:DictionaryData)">
+                  <CSharpReference x:TypeArguments="uisad1:IDocumentData(uisad1:DictionaryData)" sap2010:WorkflowViewState.IdRef="CSharpReference`1_2">extractionResults</CSharpReference>
+                </OutArgument>
+              </p:ExtractDocumentDataWithDocumentData.ExtractionResults>
+              <p:ExtractDocumentDataWithDocumentData.FileInput>
+                <InArgument x:TypeArguments="upr:IResource">
+                  <CSharpValue x:TypeArguments="upr:IResource" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">classificationResults</CSharpValue>
+                </InArgument>
+              </p:ExtractDocumentDataWithDocumentData.FileInput>
+              <p:ExtractDocumentDataWithDocumentData.GptPromptWithVariables>
+                <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+              </p:ExtractDocumentDataWithDocumentData.GptPromptWithVariables>
+            </p:ExtractDocumentDataWithDocumentData>
+            <ui:LogMessage DisplayName="Log extraction completion" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info">
+              <ui:LogMessage.Message>
+                <InArgument x:TypeArguments="x:Object">
+                  <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">"Extraction completed for " + System.IO.Path.GetFileName(pdfPath) + "; inspecting DictionaryData fields and service-line occurrences."</CSharpValue>
+                </InArgument>
+              </ui:LogMessage.Message>
+            </ui:LogMessage>
+            <ui:InvokeCode ContinueOnError="{x:Null}" Code="var fieldBuilder = new System.Text.StringBuilder();&#xA;var lineBuilder = new System.Text.StringBuilder();&#xA;var handler = extractionResults.Data.Handler;&#xA;fieldBuilder.AppendLine(&quot;Document: &quot; + System.IO.Path.GetFileName(pdfPath));&#xA;try&#xA;{&#xA;  foreach (var field in handler.GetFields(recursive: true))&#xA;  {&#xA;    var raw = field.GetRawDataPoint();&#xA;    if (raw.FieldType.ToString() == &quot;Internal&quot;) continue;&#xA;    fieldBuilder.Append(&quot;FIELD | &quot;).Append(raw.FieldName).Append(&quot; | &quot;).Append(raw.FieldType).Append(&quot; | &quot;);&#xA;    if (raw.Values == null || raw.Values.Length == 0)&#xA;    {&#xA;      fieldBuilder.Append(&quot;&lt;missing&gt;&quot;);&#xA;    }&#xA;    else&#xA;    {&#xA;      for (int valueIndex = 0; valueIndex &lt; raw.Values.Length; valueIndex++)&#xA;      {&#xA;        if (valueIndex &gt; 0) fieldBuilder.Append(&quot; || &quot;);&#xA;        var value = raw.Values[valueIndex];&#xA;        fieldBuilder.Append(value.Value ?? &quot;&lt;blank&gt;&quot;).Append(&quot; [conf=&quot;).Append(value.Confidence.ToString(&quot;0.000&quot;, System.Globalization.CultureInfo.InvariantCulture)).Append(&quot;]&quot;);&#xA;      }&#xA;    }&#xA;    fieldBuilder.AppendLine();&#xA;  }&#xA;}&#xA;catch (System.Exception ex)&#xA;{&#xA;  fieldBuilder.AppendLine(&quot;FIELD INSPECTION ERROR | &quot; + ex.GetType().Name + &quot; | &quot; + ex.Message);&#xA;}&#xA;try&#xA;{&#xA;  var lineGroup = handler.GetFieldGroup(&quot;Explanation of Benefits &gt; Service Line Items&quot;);&#xA;  var occurrences = lineGroup.Values;&#xA;  lineBuilder.AppendLine(&quot;Document: &quot; + System.IO.Path.GetFileName(pdfPath));&#xA;  lineBuilder.AppendLine(&quot;Service line occurrences: &quot; + (occurrences == null ? 0 : occurrences.Length));&#xA;  if (occurrences != null)&#xA;  {&#xA;    for (int rowIndex = 0; rowIndex &lt; occurrences.Length; rowIndex++)&#xA;    {&#xA;      var row = occurrences[rowIndex];&#xA;      var columnNames = new[] { &quot;Code&quot;, &quot;Description&quot;, &quot;Billed Amount&quot;, &quot;Allowed Amount&quot;, &quot;Paid Amount&quot;, &quot;Patient Owes&quot;, &quot;Reason Code&quot; };&#xA;      lineBuilder.Append(&quot;LINE &quot;).Append(rowIndex + 1).Append(&quot; | &quot;);&#xA;      foreach (var columnName in columnNames)&#xA;      {&#xA;        var cellValue = row.GetSimpleField(columnName).Value;&#xA;        lineBuilder.Append(columnName).Append(&quot;=&quot;).Append(cellValue == null ? &quot;&lt;missing&gt;&quot; : (cellValue.Value ?? &quot;&lt;blank&gt;&quot;)).Append(&quot; | &quot;);&#xA;      }&#xA;      lineBuilder.AppendLine();&#xA;    }&#xA;  }&#xA;}&#xA;catch (System.Exception ex)&#xA;{&#xA;  lineBuilder.AppendLine(&quot;LINE-ITEM INSPECTION ERROR | &quot; + ex.GetType().Name + &quot; | &quot; + ex.Message);&#xA;}&#xA;fieldLog = fieldBuilder.ToString();&#xA;lineItemLog = lineBuilder.ToString();" DisplayName="Inspect DictionaryData fields and line items" sap2010:WorkflowViewState.IdRef="InvokeCode_1" Language="CSharp">
+              <ui:InvokeCode.Arguments>
+                <InArgument x:TypeArguments="uisad1:IDocumentData(uisad1:DictionaryData)" x:Key="extractionResults">
+                  <CSharpValue x:TypeArguments="uisad1:IDocumentData(uisad1:DictionaryData)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_9">extractionResults</CSharpValue>
+                </InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="pdfPath">
+                  <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_10">pdfPath</CSharpValue>
+                </InArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="fieldLog">
+                  <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_3">fieldLog</CSharpReference>
+                </OutArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="lineItemLog">
+                  <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_4">lineItemLog</CSharpReference>
+                </OutArgument>
+              </ui:InvokeCode.Arguments>
+            </ui:InvokeCode>
+            <ui:LogMessage DisplayName="Log extracted DictionaryData fields" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info">
+              <ui:LogMessage.Message>
+                <InArgument x:TypeArguments="x:Object">
+                  <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_7">fieldLog</CSharpValue>
+                </InArgument>
+              </ui:LogMessage.Message>
+            </ui:LogMessage>
+            <ui:LogMessage DisplayName="Log extracted service line items" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info">
+              <ui:LogMessage.Message>
+                <InArgument x:TypeArguments="x:Object">
+                  <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_8">lineItemLog</CSharpValue>
+                </InArgument>
+              </ui:LogMessage.Message>
+            </ui:LogMessage>
+          </Sequence>
+        </ActivityAction>
+      </ui:ForEach.Body>
+      <ui:ForEach.Values>
+        <InArgument x:TypeArguments="sc:IEnumerable">
+          <CSharpValue x:TypeArguments="sc:IEnumerable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_6">System.IO.Directory.GetFiles("Input\\EOB", "*.pdf")</CSharpValue>
+        </InArgument>
+      </ui:ForEach.Values>
+    </ui:ForEach>
+  </Sequence>
+</Activity>

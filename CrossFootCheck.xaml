@@ -1,0 +1,79 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="CrossFootCheck" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_dt_Lines" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_totalBilled" Type="InArgument(x:Decimal)" />
+    <x:Property Name="in_totalAllowed" Type="InArgument(x:Decimal)" />
+    <x:Property Name="in_totalPaid" Type="InArgument(x:Decimal)" />
+    <x:Property Name="in_totalPatientOwes" Type="InArgument(x:Decimal)" />
+    <x:Property Name="out_needsReview" Type="OutArgument(x:Boolean)" />
+    <x:Property Name="out_reviewReason" Type="OutArgument(x:String)" />
+  </x:Members>
+  <sap2010:ExpressionActivityEditor.ExpressionActivityEditor>C#</sap2010:ExpressionActivityEditor.ExpressionActivityEditor>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.CSharp</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Cross-foot service lines" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="System.Collections.Generic.List&lt;string&gt; reasons = new System.Collections.Generic.List&lt;string&gt;();&#xA;string[] requiredColumns = new string[] { &quot;Billed&quot;, &quot;Allowed&quot;, &quot;Paid&quot;, &quot;PatientOwes&quot; };&#xA;if (in_dt_Lines == null) reasons.Add(&quot;No service-line table supplied&quot;);&#xA;else&#xA;{&#xA;    foreach (string column in requiredColumns)&#xA;        if (!in_dt_Lines.Columns.Contains(column)) reasons.Add(&quot;Missing column: &quot; + column);&#xA;    if (in_dt_Lines.Rows.Count == 0) reasons.Add(&quot;No service lines supplied&quot;);&#xA;    decimal billed = 0m, allowed = 0m, paid = 0m, patientOwes = 0m;&#xA;    int invalidRows = 0;&#xA;    bool recoveredBilled = false;&#xA;    if (in_dt_Lines.Columns.Contains(&quot;RecoveredBilled&quot;))&#xA;    {&#xA;        foreach (System.Data.DataRow row in in_dt_Lines.Rows)&#xA;            if (!row.IsNull(&quot;RecoveredBilled&quot;) &amp;&amp; row[&quot;RecoveredBilled&quot;] is bool &amp;&amp; (bool)row[&quot;RecoveredBilled&quot;]) recoveredBilled = true;&#xA;    }&#xA;    if (reasons.Count == 0)&#xA;    {&#xA;        foreach (System.Data.DataRow row in in_dt_Lines.Rows)&#xA;        {&#xA;            decimal rowBilled = 0m, rowAllowed = 0m, rowPaid = 0m, rowPatientOwes = 0m;&#xA;            string billedText = row.IsNull(&quot;Billed&quot;) ? &quot;&quot; : row[&quot;Billed&quot;].ToString().Trim();&#xA;            string allowedText = row.IsNull(&quot;Allowed&quot;) ? &quot;&quot; : row[&quot;Allowed&quot;].ToString().Trim();&#xA;            string paidText = row.IsNull(&quot;Paid&quot;) ? &quot;&quot; : row[&quot;Paid&quot;].ToString().Trim();&#xA;            string patientOwesText = row.IsNull(&quot;PatientOwes&quot;) ? &quot;&quot; : row[&quot;PatientOwes&quot;].ToString().Trim();&#xA;            bool valid = decimal.TryParse(billedText, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out rowBilled) &amp;&amp;&#xA;                decimal.TryParse(allowedText, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out rowAllowed) &amp;&amp;&#xA;                decimal.TryParse(paidText, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out rowPaid) &amp;&amp;&#xA;                decimal.TryParse(patientOwesText, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out rowPatientOwes);&#xA;            if (!valid) invalidRows++;&#xA;            else { billed += rowBilled; allowed += rowAllowed; paid += rowPaid; patientOwes += rowPatientOwes; }&#xA;        }&#xA;    }&#xA;    if (invalidRows &gt; 0) reasons.Add(&quot;Invalid or blank numeric values in &quot; + invalidRows.ToString(System.Globalization.CultureInfo.InvariantCulture) + &quot; row(s)&quot;);&#xA;    if (reasons.Count == 0)&#xA;    {&#xA;        if (System.Math.Abs(billed - in_totalBilled) &gt; 0.01m) reasons.Add(&quot;Billed mismatch: lines=&quot; + billed.ToString(&quot;N2&quot;, System.Globalization.CultureInfo.InvariantCulture) + &quot;, total=&quot; + in_totalBilled.ToString(&quot;N2&quot;, System.Globalization.CultureInfo.InvariantCulture));&#xA;        if (System.Math.Abs(allowed - in_totalAllowed) &gt; 0.01m) reasons.Add(&quot;Allowed mismatch: lines=&quot; + allowed.ToString(&quot;N2&quot;, System.Globalization.CultureInfo.InvariantCulture) + &quot;, total=&quot; + in_totalAllowed.ToString(&quot;N2&quot;, System.Globalization.CultureInfo.InvariantCulture));&#xA;        if (System.Math.Abs(paid - in_totalPaid) &gt; 0.01m) reasons.Add(&quot;Paid mismatch: lines=&quot; + paid.ToString(&quot;N2&quot;, System.Globalization.CultureInfo.InvariantCulture) + &quot;, total=&quot; + in_totalPaid.ToString(&quot;N2&quot;, System.Globalization.CultureInfo.InvariantCulture));&#xA;        if (System.Math.Abs(patientOwes - in_totalPatientOwes) &gt; 0.01m) reasons.Add(&quot;PatientOwes mismatch: lines=&quot; + patientOwes.ToString(&quot;N2&quot;, System.Globalization.CultureInfo.InvariantCulture) + &quot;, total=&quot; + in_totalPatientOwes.ToString(&quot;N2&quot;, System.Globalization.CultureInfo.InvariantCulture));&#xA;    }&#xA;    if (recoveredBilled) reasons.Add(&quot;Review recommended: Billed value derived by cross-foot&quot;);&#xA;}&#xA;out_needsReview = reasons.Count &gt; 0;&#xA;out_reviewReason = reasons.Count == 0 ? &quot;&quot; : string.Join(&quot;; &quot;, reasons);" DisplayName="Check service-line totals" sap2010:WorkflowViewState.IdRef="InvokeCode_1" Language="CSharp">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_Lines">
+          <CSharpValue x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">in_dt_Lines</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="x:Decimal" x:Key="in_totalBilled">
+          <CSharpValue x:TypeArguments="x:Decimal" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">in_totalBilled</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="x:Decimal" x:Key="in_totalAllowed">
+          <CSharpValue x:TypeArguments="x:Decimal" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">in_totalAllowed</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="x:Decimal" x:Key="in_totalPaid">
+          <CSharpValue x:TypeArguments="x:Decimal" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">in_totalPaid</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="x:Decimal" x:Key="in_totalPatientOwes">
+          <CSharpValue x:TypeArguments="x:Decimal" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">in_totalPatientOwes</CSharpValue>
+        </InArgument>
+        <OutArgument x:TypeArguments="x:Boolean" x:Key="out_needsReview">
+          <CSharpReference x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">out_needsReview</CSharpReference>
+        </OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_reviewReason">
+          <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_2">out_reviewReason</CSharpReference>
+        </OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+  </Sequence>
+</Activity>
