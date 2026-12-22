@@ -1,0 +1,15 @@
+Document,Classification,ClaimNumber,MemberId,DateOfService,PatientName,ProviderName,CheckDate,PayerName,TotalBilled,TotalAllowed,TotalPaid,TotalPatientOwes,ClaimReasonCode,ClaimReasonDescription,ParseStatus
+EOB_01_Acme.pdf,eob,39642621108,ZX90801586,2026-09-04,Hannah Brenner,Lakeside Anesthesia Group,2026-10-11,ACME HEALTH PLAN,3974.46 USD,0.00 USD,0.00 USD,0.00 USD,CO-97,Payment included in another service,Extracted by Full DU
+EOB_02_Acme_scan.pdf,eob,58203848421,ZX58181396,2026-11-09,Robert Lindqvist,Northfield Pain Clinic,2026-12-18,ACME HEALTH PLAN,5739.33 USD,2146.50 USD,1646.50 USD,500.00 USD,PR-1,Deductible amount,Extracted by Full DU
+EOB_02_Acme.pdf,eob,58203848421,ZX58181396,2026-11-09,Robert Lindqvist,Northfield Pain Clinic,2026-12-18,ACME HEALTH PLAN,5739.33 USD,2146.50 USD,1646.50 USD,500.00 USD,PR-1,Deductible amount,Extracted by Full DU
+EOB_03_Acme.pdf,eob,80414797776,ZX94374605,2026-09-06,Aisha Moreau,Northfield Pain Clinic,2026-10-14,ACME HEALTH PLAN,2437.67 USD,1920.65 USD,1536.52 USD,384.13 USD,PR-2,Coinsurance amount,Extracted by Full DU
+EOB_04_Acme.pdf,eob,30596348124,ZX60929647,2026-09-09,Robert Lindqvist,Northfield Pain Clinic,2026-10-19,ACME HEALTH PLAN,11126.83 USD,5918.75 USD,5258.22 USD,660.53 USD,PR-2,Coinsurance amount,Extracted by Full DU
+EOB_05_Acme.pdf,eob,78328872698,ZX77898694,2026-09-29,Marcus Imler,Northfield Pain Clinic,2026-10-23,ACME HEALTH PLAN,118453.33 USD,58656.31 USD,50318.25 USD,8338.06 USD,PR-2,Coinsurance amount,Extracted by Full DU
+EOB_06_Acme.pdf,eob,11817112652,ZX84437458,2026-09-09,Naomi Fairfax,Northfield Pain Clinic,2026-10-20,ACME HEALTH PLAN,4528.58 USD,2923.39 USD,2923.39 USD,0.00 USD,CO-45,Charge exceeds fee schedule,Extracted by Full DU
+EOB_07_Summit.pdf,eob,97781007818,ZX45431319,2026-09-18,JAMES OSTERHOUT,Maple Grove Outpatient Center,2026-10-16,Summit Mutual Insurance,2309.30 USD,988.04 USD,857.21 USD,130.83 USD,,,Extracted by Full DU
+EOB_08_Summit_scan.pdf,eob,19841976666,ZX30005727,2026-09-07,NAOMI OSTERHOUT,Lakeside Anesthesia Group,2026-10-08,Summit Mutual Insurance,8636.92 USD,2120.37 USD,1696.30 USD,424.07 USD,,,Extracted by Full DU
+EOB_08_Summit.pdf,eob,19841976666,ZX30005727,2026-09-07,NAOMI OSTERHOUT,Lakeside Anesthesia Group,2026-10-08,Summit Mutual Insurance,8636.92 USD,2120.37 USD,1696.30 USD,424.07 USD,,,Extracted by Full DU
+EOB_09_Summit.pdf,eob,15484194737,ZX38195995,2026-09-19,PETER IMLER,Riverbend Surgical Associates,2026-10-30,Summit Mutual Insurance,884.29 USD,432.17 USD,432.17 USD,0.00 USD,,,Extracted by Full DU
+EOB_10_Summit.pdf,eob,44270937380,ZX24508349,2026-11-11,JAMES FAIRFAX,Maple Grove Outpatient Center,2026-12-02,Summit Mutual Insurance,11728.76 USD,8611.73 USD,8544.38 USD,67.35 USD,,,Extracted by Full DU
+EOB_11_Summit.pdf,eob,45174539964,ZX47463522,2026-09-29,TOBIAS HOLLINS,Northfield Pain Clinic,2026-11-08,Summit Mutual Insurance,4750.14 USD,2758.57 USD,2206.86 USD,551.71 USD,,,Extracted by Full DU
+EOB_12_Summit.pdf,eob,24513600440,ZX87388337,2026-11-08,ROSA GALLO,Riverbend Surgical Associates,2026-12-06,Summit Mutual Insurance,8288.95 USD,2801.40 USD,1801.40 USD,1000.00 USD,,,Extracted by Full DU

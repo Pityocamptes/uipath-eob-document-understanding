@@ -1,0 +1,82 @@
+Document,LineIndex,ProcedureCode,Description,BilledAmount,AllowedAmount,PaidAmount,PatientOwes,ReasonCode
+EOB_01_Acme.pdf,0,99100,"Anesthesia, extreme age",1330.59 USD,0.00 USD,0.00 USD,0.00 USD,CO-97
+EOB_01_Acme.pdf,1,00840,"Anesthesia, lower abdomen",2643.87 USD,0.00 USD,0.00 USD,0.00 USD,CO-97
+EOB_02_Acme.pdf,0,36620,Arterial line placement,1237.67 USD,761.38 USD,761.38 USD,0.00 USD,CO-45
+EOB_02_Acme.pdf,1,00790,"Anesthesia, upper abdomen",3283.47 USD,1385.12 USD,885.12 USD,500.00 USD,CO-45 PR-1
+EOB_02_Acme.pdf,2,00400,"Anesthesia, skin of trunk",1218.19 USD,0.00 USD,0.00 USD,0.00 USD,CO-97
+EOB_02_Acme_scan.pdf,0,36620,Arterial line placement,1237.67 USD,761.38 USD,761.38 USD,0.00 USD,CO-45
+EOB_02_Acme_scan.pdf,1,00790,"Anesthesia, upper abdomen",3283.47 USD,1385.12 USD,885.12 USD,500.00 USD,CO-45 PR-1
+EOB_02_Acme_scan.pdf,2,00400,"Anesthesia, skin of trunk",1218.19 USD,0.00 USD,0.00 USD,0.00 USD,CO-97
+EOB_03_Acme.pdf,0,00731,"Anesthesia, upper Gl endoscopy",2437.67 USD,1920.65 USD,1536.52 USD,384.13 USD,CO-45 PR-2
+EOB_04_Acme.pdf,0,00790,"Anesthesia, upper abdomen",2912.80 USD,2032.79 USD,2032.79 USD,0.00 USD,CO-45
+EOB_04_Acme.pdf,1,01402,"Anesthesia, knee arthroplasty",3692.64 USD,1924.08 USD,1424.08 USD,500.00 USD,CO-45 PR-1
+EOB_04_Acme.pdf,2,00400,"Anesthesia, skin of trunk",1806.69 USD,802.67 USD,642.14 USD,160.53 USD,CO-45 PR-2
+EOB_04_Acme.pdf,3,00840,"Anesthesia, lower abdomen",2714.70 USD,1159.21 USD,1159.21 USD,0.00 USD,CO-45
+EOB_05_Acme.pdf,0,64447,Femoral nerve block,3602.84 USD,2519.11 USD,2015.29 USD,503.82 USD,CO-45 PR-2
+EOB_05_Acme.pdf,1,00790,"Anesthesia, upper abdomen",3459.17 USD,0.00 USD,0.00 USD,0.00 USD,CO-97
+EOB_05_Acme.pdf,2,64447,Femoral nerve block,1207.98 USD,694.17 USD,694.17 USD,0.00 USD,CO-45
+EOB_05_Acme.pdf,3,00731,"Anesthesia, upper Gl endoscopy",942.91 USD,389.26 USD,389.26 USD,0.00 USD,CO-45
+EOB_05_Acme.pdf,4,99100,"Anesthesia, extreme age",3238.65 USD,1757.92 USD,1757.92 USD,0.00 USD,CO-45
+EOB_05_Acme.pdf,5,64447,Femoral nerve block,1233.42 USD,985.37 USD,735.37 USD,250.00 USD,CO-45 PR-1
+EOB_05_Acme.pdf,6,00790,"Anesthesia, upper abdomen",3672.19 USD,1537.83 USD,1230.26 USD,307.57 USD,CO-45 PR-2
+EOB_05_Acme.pdf,7,36620,Arterial line placement,2666.35 USD,1394.89 USD,1394.89 USD,0.00 USD,CO-45
+EOB_05_Acme.pdf,8,00731,"Anesthesia, upper Gl endoscopy",2410.63 USD,1897.13 USD,1897.13 USD,0.00 USD,CO-45
+EOB_05_Acme.pdf,9,00790,"Anesthesia, upper abdomen",2985.08 USD,1198.65 USD,1198.65 USD,0.00 USD,CO-45
+EOB_05_Acme.pdf,10,99100,"Anesthesia, extreme age",3320.68 USD,1670.56 USD,1336.45 USD,334.11 USD,CO-45 PR-2
+EOB_05_Acme.pdf,11,00400,"Anesthesia, skin of trunk",2124.15 USD,1655.17 USD,1655.17 USD,0.00 USD,CO-45
+EOB_05_Acme.pdf,12,99100,"Anesthesia, extreme age",4093.17 USD,2836.09 USD,2586.09 USD,250.00 USD,CO-45 PR-1
+EOB_05_Acme.pdf,13,99100,"Anesthesia, extreme age",3598.34 USD,2081.45 USD,1665.16 USD,416.29 USD,CO-45 PR-2
+EOB_05_Acme.pdf,14,64447,Femoral nerve block,3297.54 USD,1954.52 USD,1954.52 USD,0.00 USD,CO-45
+EOB_05_Acme.pdf,15,00790,"Anesthesia, upper abdomen",2675.99 USD,0.00 USD,0.00 USD,0.00 USD,CO-97
+EOB_05_Acme.pdf,16,64447,Femoral nerve block,3739.14 USD,2708.07 USD,2166.46 USD,541.61 USD,CO-45 PR-2
+EOB_05_Acme.pdf,17,00790,"Anesthesia, upper abdomen",1315.31 USD,0.00 USD,0.00 USD,0.00 USD,CO-97
+EOB_05_Acme.pdf,18,00731,"Anesthesia, upper Gl endoscopy",3500.89 USD,2766.03 USD,2516.03 USD,250.00 USD,CO-45 PR-1
+EOB_05_Acme.pdf,19,00400,"Anesthesia, skin of trunk",2907.05 USD,2256.11 USD,1804.89 USD,451.22 USD,CO-45 PR-2
+EOB_05_Acme.pdf,20,36620,Arterial line placement,4064.58 USD,3121.64 USD,3121.64 USD,0.00 USD,CO-45
+EOB_05_Acme.pdf,21,01402,"Anesthesia, knee arthroplasty",3109.21 USD,1646.47 USD,1646.47 USD,0.00 USD,CO-45
+EOB_05_Acme.pdf,22,64447,Femoral nerve block,2064.78 USD,1203.58 USD,962.86 USD,240.72 USD,CO-45 PR-2
+EOB_05_Acme.pdf,23,01402,"Anesthesia, knee arthroplasty",643.30 USD,231.24 USD,231.24 USD,0.00 USD,CO-45
+EOB_05_Acme.pdf,24,01402,"Anesthesia, knee arthroplasty",427.33 USD,0.00 USD,0.00 USD,0.00 USD,CO-97
+EOB_05_Acme.pdf,25,00840,"Anesthesia, lower abdomen",3840.60 USD,0.00 USD,0.00 USD,0.00 USD,CO-97
+EOB_05_Acme.pdf,26,01402,"Anesthesia, knee arthroplasty",1458.21 USD,828.90 USD,0.00 USD,828.90 USD,CO-45 PR-1
+EOB_05_Acme.pdf,27,00731,"Anesthesia, upper Gl endoscopy",1323.39 USD,744.85 USD,494.85 USD,250.00 USD,CO-45 PR-1
+EOB_05_Acme.pdf,28,00840,"Anesthesia, lower abdomen",2904.13 USD,1479.46 USD,479.46 USD,1000.00 USD,CO-45 PR-1
+EOB_05_Acme.pdf,29,00790,"Anesthesia, upper abdomen",2958.79 USD,0.00 USD,0.00 USD,0.00 USD,CO-97
+EOB_05_Acme.pdf,30,36620,Arterial line placement,3167.21 USD,0.00 USD,0.00 USD,0.00 USD,CO-97
+EOB_05_Acme.pdf,31,01402,"Anesthesia, knee arthroplasty",1122.79 USD,619.64 USD,119.64 USD,500.00 USD,CO-45 PR-1
+EOB_05_Acme.pdf,32,00731,"Anesthesia, upper Gl endoscopy",1349.26 USD,1032.82 USD,32.82 USD,1000.00 USD,CO-45 PR-1
+EOB_05_Acme.pdf,33,00840,"Anesthesia, lower abdomen",592.24 USD,473.60 USD,473.60 USD,0.00 USD,CO-45
+EOB_05_Acme.pdf,34,00840,"Anesthesia, lower abdomen",3920.19 USD,2869.24 USD,2295.39 USD,573.85 USD,CO-45 PR-2
+EOB_05_Acme.pdf,35,00731,"Anesthesia, upper Gl endoscopy",2229.16 USD,1647.56 USD,1647.56 USD,0.00 USD,CO-45
+EOB_05_Acme.pdf,36,00400,"Anesthesia, skin of trunk",1840.10 USD,1459.92 USD,1167.94 USD,291.98 USD,CO-45 PR-2
+EOB_05_Acme.pdf,37,00731,"Anesthesia, upper Gl endoscopy",1483.95 USD,984.55 USD,984.55 USD,0.00 USD,CO-45
+EOB_05_Acme.pdf,38,00731,"Anesthesia, upper Gl endoscopy",988.23 USD,477.83 USD,477.83 USD,0.00 USD,CO-45
+EOB_05_Acme.pdf,39,00790,"Anesthesia, upper abdomen",3242.31 USD,1218.21 USD,1218.21 USD,0.00 USD,CO-45
+EOB_05_Acme.pdf,40,00400,"Anesthesia, skin of trunk",616.14 USD,356.45 USD,356.45 USD,0.00 USD,CO-45
+EOB_05_Acme.pdf,41,00840,"Anesthesia, lower abdomen",2661.13 USD,1739.97 USD,1391.98 USD,347.99 USD,CO-45 PR-2
+EOB_05_Acme.pdf,42,00840,"Anesthesia, lower abdomen",3978.07 USD,2412.12 USD,2412.12 USD,0.00 USD,CO-45
+EOB_05_Acme.pdf,43,00790,"Anesthesia, upper abdomen",2753.65 USD,1483.26 USD,1483.26 USD,0.00 USD,CO-45
+EOB_05_Acme.pdf,44,64447,Femoral nerve block,3951.88 USD,1746.40 USD,1746.40 USD,0.00 USD,CO-45
+EOB_05_Acme.pdf,45,01402,"Anesthesia, knee arthroplasty",1409.34 USD,576.27 USD,576.27 USD,0.00 USD,CO-45
+EOB_05_Acme.pdf,46,00731,"Anesthesia, upper Gl endoscopy",1601.47 USD,0.00 USD,0.00 USD,0.00 USD,CO-97
+EOB_05_Acme.pdf,47,00731,"Anesthesia, upper Gl endoscopy",2760.41 USD,0.00 USD,0.00 USD,0.00 USD,CO-97
+EOB_06_Acme.pdf,0,01402,"Anesthesia, knee arthroplasty",1804.20 USD,759.54 USD,759.54 USD,0.00 USD,CO-45
+EOB_06_Acme.pdf,1,99100,"Anesthesia, extreme age",2724.38 USD,2163.85 USD,2163.85 USD,0.00 USD,CO-45
+EOB_07_Summit.pdf,0,99100,"Anesthesia, extreme age",838.63 USD,333.91 USD,333.91 USD,0.00 USD,CO-45
+EOB_07_Summit.pdf,1,99100,"Anesthesia, extreme age",1470.67 USD,654.13 USD,523.30 USD,130.83 USD,CO-45 PR-2
+EOB_08_Summit.pdf,0,00840,"Anesthesia, lower abdomen",2810.28 USD,0.00 USD,0.00 USD,0.00 USD,CO-97
+EOB_08_Summit.pdf,1,64447,Femoral nerve block,3330.25 USD,2120.37 USD,1696.30 USD,424.07 USD,CO-45 PR-2
+EOB_08_Summit.pdf,2,00731,"Anesthesia, upper GI endoscopy",2496.39 USD,0.00 USD,0.00 USD,0.00 USD,CO-97
+EOB_08_Summit_scan.pdf,0,00840,"Anesthesia, lower abdomen",2810.28 USD,0.00 USD,0.00 USD,0.00 USD,CO-97
+EOB_08_Summit_scan.pdf,1,64447,Femoral nerve block,3330.25 USD,2120.37 USD,1696.30 USD,424.07 USD,CO-45 PR-2
+EOB_08_Summit_scan.pdf,2,00731,"Anesthesia, upper GI endoscopy",2496.39 USD,0.00 USD,0.00 USD,0.00 USD,CO-97
+EOB_09_Summit.pdf,0,36620,Arterial line placement,884.29 USD,432.17 USD,432.17 USD,0.00 USD,CO-45
+EOB_10_Summit.pdf,0,36620,Arterial line placement,4100.58 USD,2818.18 USD,2818.18 USD,0.00 USD,CO-45
+EOB_10_Summit.pdf,1,01402,"Anesthesia, knee arthroplasty",3685.50 USD,2908.94 USD,2908.94 USD,0.00 USD,CO-45
+EOB_10_Summit.pdf,2,36620,Arterial line placement,494.19 USD,336.77 USD,269.42 USD,67.35 USD,CO-45 PR-2
+EOB_10_Summit.pdf,3,36620,Arterial line placement,3448.49 USD,2547.84 USD,2547.84 USD,0.00 USD,CO-45
+EOB_11_Summit.pdf,0,01402,"Anesthesia, knee arthroplasty",3503.03 USD,1951.67 USD,1561.34 USD,390.33 USD,CO-45 PR-2
+EOB_11_Summit.pdf,1,01402,"Anesthesia, knee arthroplasty",1247.11 USD,806.90 USD,645.52 USD,161.38 USD,CO-45 PR-2
+EOB_12_Summit.pdf,0,64447,Femoral nerve block,3969.10 USD,1595.20 USD,1595.20 USD,0.00 USD,CO-45
+EOB_12_Summit.pdf,1,00400,"Anesthesia, skin of trunk",2606.24 USD,0.00 USD,0.00 USD,0.00 USD,CO-97
+EOB_12_Summit.pdf,2,36620,Arterial line placement,1713.61 USD,1206.20 USD,206.20 USD,1000.00 USD,CO-45 PR-1
