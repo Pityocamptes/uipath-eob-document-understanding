@@ -28,13 +28,13 @@ Edge cases include $0-paid lines (CO-97), deductibles (PR-1), coinsurance (PR-2)
 
 ## Repository structure
 
-- **`Main.xaml`** — baseline local EOB extraction workflow. It reads PDFs from `Input/EOB`, applies the local OCR/parser path, and writes claim-level and service-line CSV results.
-- **`FullDU_EOB_Practice.xaml`** — separate full Document Understanding practice workflow. It uses the EOB taxonomy/classifier and extraction flow so the baseline workflow remains available for comparison.
-- **`CrossFootCheck.xaml`** — reusable validation workflow for checking service-line totals against claim totals and surfacing missing or inconsistent amounts.
-- **`Input/EOB/`** — the 14-document evaluation set: six Acme Health Plan samples, six Summit Mutual samples, and two scanned PDFs.
-- **`ModelTraining/`** — synthetic training/reference PDFs organized by document layout: `Acme_EOB/` and `Summit_Benefits_Statement/`. These samples support the EOB Document Understanding practice and are not real healthcare records.
-- **`Output/`** — generated results and benchmark artifacts, including `EOB_Claim_Fields.csv`, `EOB_Line_Item_Cells.csv`, fresh full-DU claim and service-line CSV exports, and the Community IXP benchmark report.
-- **`project.json`** — UiPath project manifest containing the Windows target framework, C# expression language, entry point, and activity dependencies.
+- **`Main.xaml`**: baseline local EOB extraction workflow. It reads PDFs from `Input/EOB`, applies the local OCR/parser path, and writes claim-level and service-line CSV results.
+- **`FullDU_EOB_Practice.xaml`**: separate full Document Understanding practice workflow. It uses the EOB taxonomy/classifier and extraction flow so the baseline workflow remains available for comparison.
+- **`CrossFootCheck.xaml`**: reusable validation workflow for checking service-line totals against claim totals and surfacing missing or inconsistent amounts.
+- **`Input/EOB/`**: the 14-document evaluation set: six Acme Health Plan samples, six Summit Mutual samples, and two scanned PDFs.
+- **`ModelTraining/`**: synthetic training/reference PDFs organized by document layout: `Acme_EOB/` and `Summit_Benefits_Statement/`. These samples support the EOB Document Understanding practice and are not real healthcare records.
+- **`Output/`**: generated results and benchmark artifacts, including `EOB_Claim_Fields.csv`, `EOB_Line_Item_Cells.csv`, fresh full-DU claim and service-line CSV exports, and the Community IXP benchmark report.
+- **`project.json`**: UiPath project manifest containing the Windows target framework, C# expression language, entry point, and activity dependencies.
 
 ## Approach
 
@@ -68,14 +68,23 @@ All inputs are included in the repository and are fabricated for training and de
 
 ## How it works
 
-1. Documents are uploaded to an Orchestrator storage bucket.
-2. A Studio Web workflow loops through the files and calls Extract Document Data with the published EOB project.
-3. Header fields and service lines are written to CSV.
-4. The results are compared field by field against the answer key.
+Both workflows run in UiPath Studio Desktop and read the PDFs in `Input/EOB/`.
+
+**Baseline (`Main.xaml`)**
+1. Reads each PDF's text and routes it to a parser for its layout (Acme or Summit).
+2. Writes claim fields and service lines to CSV in `Output/`.
+3. Calls `CrossFootCheck.xaml`, which adds up each service-line amount column and compares the sums to the claim totals, flagging any document with a blank or mismatched amount.
+
+**Document Understanding (`FullDU_EOB_Practice.xaml`)**
+1. Classifies each document and extracts it with the published EOB Document Understanding project.
+2. Writes claim fields and service lines to CSV in `Output/`.
+3. Calls `CrossFootCheck.xaml` on the extracted service lines, so the same totals check runs on Document Understanding results.
+
+Results from both are scored field by field against `answer_key.csv` and `answer_key_lines.csv`.
 
 ## Next steps
 
-- **Cross-foot validation.** Sum each line-item column and compare the sum to the claim total. Send any document that doesn't add up, or that has a blank amount, to Action Center for human review. On this test set, the OCR-plus-rules run's one blank amount would have been caught automatically.
+- **Human review for failed checks.** Send any document that fails the cross-foot check to Action Center instead of only flagging it.
 - **Description lookup.** Replace OCR descriptions with a lookup from the procedure code.
 - **Name formatting.** Convert all-caps patient names to title case.
 
