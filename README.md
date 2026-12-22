@@ -2,7 +2,7 @@
 
 Extracts claim headers and service lines from health insurance Explanation of Benefits (EOB) documents with UiPath Document Understanding, then scores the results against a hand-checked answer key.
 
-**Synthetic training/demo data only:** Every sample document and value in this repository is fabricated for training and employer demonstrations. Patient names, member IDs, claim numbers, payers, dollar amounts, and other identifiers are dummy values. This project contains no real PHI or PII.
+All sample documents are synthetic. Every patient, member ID, claim number, payer, and dollar amount is made up. No real PHI is used anywhere in this project.
 
 ## Why EOBs
 
